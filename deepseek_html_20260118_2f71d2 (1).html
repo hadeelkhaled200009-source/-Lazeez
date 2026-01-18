@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طاهي - موقع وصفات الطبخ والحلويات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* الأساسيات */
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #2c3e50;
+            --accent-color: #f39c12;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        /* الهيدر */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-left: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f5f5f5;
+            border-radius: 30px;
+            padding: 8px 15px;
+            width: 250px;
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            width: 100%;
+            padding: 5px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=1365&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* قسم الفئات */
+        .categories {
+            padding: 60px 0;
+            background-color: #f9f9f9;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-img {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+
+        .category-card h3 {
+            padding: 20px;
+            text-align: center;
+            color: var(--secondary-color);
+        }
+
+        /* قسم الوصفات */
+        .recipes {
+            padding: 60px 0;
+        }
+
+        .recipes-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: #eee;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .recipe-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .recipe-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .recipe-card:hover .recipe-img img {
+            transform: scale(1.05);
+        }
+
+        .recipe-content {
+            padding: 20px;
+        }
+
+        .recipe-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .recipe-desc {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* صفحة وصفة مفردة */
+        .recipe-page {
+            padding: 60px 0;
+        }
+
+        .recipe-header {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .recipe-main-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .recipe-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recipe-info {
+            flex: 1;
+        }
+
+        .recipe-info h1 {
+            font-size: 36px;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .recipe-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f5f5f5;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .recipe-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .ingredients, .instructions {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .ingredients h2, .instructions h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .ingredients ul li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .instructions ol li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            counter-increment: step-counter;
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .instructions ol li:before {
+            content: counter(step-counter);
+            position: absolute;
+            right: 0;
+            top: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-about p {
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .footer-links h3, .footer-newsletter h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ddd;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+
+        .footer-newsletter p {
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            .recipe-header {
+                flex-direction: column;
+            }
+            
+            .recipe-main-img, .recipe-info {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .search-box {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .recipes-grid, .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .recipe-stats {
+                flex-wrap: wrap;
+            }
+            
+            .recipes-grid, .categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo"><i class="fas fa-utensils"></i> طاهي</a>
+                
+                <ul class="nav-links">
+                    <li><a href="#" class="active">الرئيسية</a></li>
+                    <li><a href="#categories">الفئات</a></li>
+                    <li><a href="#recipes">الوصفات</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="ابحث عن وصفة...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- الهيرو -->
+    <section class="hero">
+        <div class="container">
+            <h1>اكتشف عالم النكهات الرائع</h1>
+            <p>أفضل وصفات الطبخ والحلويات العربية والعالمية مع شرح تفصيلي للمكونات وطريقة التحضير خطوة بخطوة</p>
+            <a href="#recipes" class="btn">استعرض الوصفات</a>
+        </div>
+    </section>
+
+    <!-- قسم الفئات -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title">فئات الوصفات</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="أطباق رئيسية">
+                    </div>
+                    <h3>أطباق رئيسية</h3>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="حلويات">
+                    </div>
+                    <h3>حلويات</h3>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w-1350&q=80" alt="مقبلات">
+                    </div>
+                    <h3>مقبلات</h3>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="أطباق صحية">
+                    </div>
+                    <h3>أطباق صحية</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الوصفات -->
+    <section id="recipes" class="recipes">
+        <div class="container">
+            <h2 class="section-title">أشهر الوصفات</h2>
+            
+            <div class="recipes-filter">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="main">أطباق رئيسية</button>
+                <button class="filter-btn" data-filter="dessert">حلويات</button>
+                <button class="filter-btn" data-filter="appetizer">مقبلات</button>
+            </div>
+            
+            <div class="recipes-grid">
+                <!-- وصفة 1 -->
+                <div class="recipe-card" data-category="main">
+                    <div class="recipe-img">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="بيتزا منزلية">
+                    </div>
+                    <div class="recipe-content">
+                        <h3 class="recipe-title">بيتزا منزلية</h3>
+                        <div class="recipe-meta">
+                            <span><i class="far fa-clock"></i> 45 دقيقة</span>
+                            <span><i class="fas fa-user"></i> 4 أشخاص</span>
+                            <span><i class="fas fa-fire"></i> 280 سعرة</span>
+                        </div>
+                        <p class="recipe-desc">بيتزا إيطالية شهية مع طبقة سميكة من الجبن وصلصة الطماطم والبيبروني</p>
+                        <a href="#recipe1" class="btn">عرض الوصفة</a>
+                    </div>
+                </div>
+                
+                <!-- وصفة 2 -->
+                <div class="recipe-card" data-category="dessert">
+                    <div class="recipe-img">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w-1350&q=80" alt="تشيز كيك">
+                    </div>
+                    <div class="recipe-content">
+                        <h3 class="recipe-title">تشيز كيك بالتوت</h3>
+                        <div class="recipe-meta">
+                            <span><i class="far fa-clock"></i> 90 دقيقة</span>
+                            <span><i class="fas fa-user"></i> 8 أشخاص</span>
+                            <span><i class="fas fa-fire"></i> 350 سعرة</span>
+                        </div>
+                        <p class="recipe-desc">تشيز كيك كريمي مع قشرة بسكويت وطبقة توت حمراء لذيذة</p>
+                        <a href="#recipe2" class="btn">عرض الوصفة</a>
+                    </div>
+                </div>
+                
+                <!-- وصفة 3 -->
+                <div class="recipe-card" data-category="main">
+                    <div class="recipe-img">
+                        <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w-1350&q=80" alt="معكرونة">
+                    </div>
+                    <div class="recipe-content">
+                        <h3 class="recipe-title">معكرونة بالبشاميل</h3>
+                        <div class="recipe-meta">
+                            <span><i class="far fa-clock"></i> 60 دقيقة</span>
+                            <span><i class="fas fa-user"></i> 6 أشخاص</span>
+                            <span><i class="fas fa-fire"></i> 320 سعرة</span>
+                        </div>
+                        <p class="recipe-desc">معكرونة مخبوزة بصلصة البشاميل واللحم المفروم والجبن الذائب</p>
+                        <a href="#recipe3" class="btn">عرض الوصفة</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة وصفة مفردة (مثال) -->
+    <section id="recipe1" class="recipe-page">
+        <div class="container">
+            <div class="recipe-header">
+                <div class="recipe-main-img">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="بيتزا منزلية">
+                </div>
+                <div class="recipe-info">
+                    <h1>بيتزا منزلية بالجبن والبيبروني</h1>
+                    <div class="recipe-stats">
+                        <div class="stat">
+                            <i class="far fa-clock"></i>
+                            <span>وقت التحضير: 30 دقيقة</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-temperature-high"></i>
+                            <span>وقت الطهي: 15 دقيقة</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-user"></i>
+                            <span>تكفي لـ: 4 أشخاص</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-fire"></i>
+                            <span>السعرات: 280/شريحة</span>
+                        </div>
+                    </div>
+                    <p>بيتزا إيطالية تقليدية مع عجينة رقيقة وهشة، مغطاة بصلصة طماطم منزلية وجبن موزاريلا وبيبروني. وصفة سهلة يمكن تحضيرها في المنزل بنكهة أشهى من المطاعم.</p>
+                </div>
+            </div>
+            
+            <div class="recipe-details">
+                <div class="ingredients">
+                    <h2><i class="fas fa-list-ul"></i> المكونات</h2>
+                    <ul>
+                        <li>كوب دقيق <span>للعجين</span></li>
+                        <li>ملعقة صغيرة خميرة <span>جافة</span></li>
+                        <li>ملعقة صغيرة سكر <span></span></li>
+                        <li>نصف ملعقة صغيرة ملح <span></span></li>
+                        <li>نصف كوب ماء دافئ <span></span></li>
+                        <li>ملعقة كبيرة زيت زيتون <span></span></li>
+                        <li>كوب صلصة طماطم <span></span></li>
+                        <li>ملعقة صغيرة أوريغانو <span>مجفف</span></li>
+                        <li>2 كوب جبن موزاريلا <span>مبشور</span></li>
+                        <li>15 شريحة بيبروني <span></span></li>
+                        <li>فلفل أخضر <span>مقطع حلقات</span></li>
+                        <li>زيتون أسود <span>مقطع حلقات</span></li>
+                    </ul>
+                </div>
+                
+                <div class="instructions">
+                    <h2><i class="fas fa-list-ol"></i> طريقة التحضير</h2>
+                    <ol>
+                        <li>في وعاء عميق، اخلط الدقيق مع الخميرة والسكر والملح.</li>
+                        <li>أضف الماء الدافئ وزيت الزيتون واعجن المكونات حتى تتشكل عجينة متماسكة.</li>
+                        <li>غطي العجينة واتركيها ترتاح في مكان دافئ لمدة ساعة حتى تتضاعف حجمها.</li>
+                        <li>افردي العجينة في صينية بيتزا مدهونة بقليل من الزيت، واتركيها ترتاح 10 دقائق.</li>
+                        <li>ادهني العجينة بصلصة الطماطم ورشي الأوريغانو المجفف.</li>
+                        <li>نثري الجبن المبشور على الصلصة بالتساوي.</li>
+                        <li>رتبي شرائح البيبروني والفلفل الأخضر والزيتون على الوجه.</li>
+                        <li>أدخلي الصينية إلى فرن مسخن مسبقاً على درجة حرارة 220 مئوية لمدة 12-15 دقيقة.</li>
+                        <li>أخرجي البيتزا من الفرن واتركيها تبرد قليلاً قبل التقديم.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo"><i class="fas fa-utensils"></i> طاهي</a>
+                    <p>موقع "طاهي" هو وجهتك الأولى لاكتشاف وصفات الطبخ والحلويات من مختلف المطابخ العالمية والعربية. نقدم وصفات سهلة التحضير مع شرح مفصل لطريقة العمل.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#categories">فئات الوصفات</a></li>
+                        <li><a href="#recipes">أشهر الوصفات</a></li>
+                        <li><a href="#">وصفات جديدة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h3>النشرة البريدية</h3>
+                    <p>اشترك في نشرتنا البريدية لتكون أول من يعرف بالوصفات الجديدة والعروض الخاصة.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 موقع طاهي للوصفات</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // فلترة الوصفات
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const recipeCards = document.querySelectorAll('.recipe-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // إزالة النشاط من جميع الأزرار
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // إضافة النشاط للزر المضغوط
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                recipeCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // البحث عن الوصفات
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            recipeCards.forEach(card => {
+                const title = card.querySelector('.recipe-title').textContent.toLowerCase();
+                const desc = card.querySelector('.recipe-desc').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // القائمة المتنقلة للهواتف
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+        
+        // التمرير السلس للروابط
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
